@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser Storage Playground</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <h1>Browser Storage Playground</h1>
+        <p>
+          Learn how Local Storage, Session Storage, and Cookies work with simple
+          examples.
+        </p>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>1. Local Storage</h2>
+          <p class="card-text">
+            Save your name and keep it even after refreshing the page.
+          </p>
+
+          <label for="localNameInput">Enter Name</label>
+          <input id="localNameInput" type="text" placeholder="Type your name" />
+
+          <div class="button-row">
+            <button id="localSaveButton">Save</button>
+            <button id="localGetButton" class="secondary">Get</button>
+            <button id="localDeleteButton" class="secondary">Delete</button>
+            <button id="localClearButton" class="danger">Clear All</button>
+          </div>
+
+          <div id="localOutput" class="output-box">No saved data yet.</div>
+        </section>
+
+        <section class="card">
+          <h2>2. Session Storage</h2>
+          <p class="card-text">
+            Save a college name. Refresh keeps it, but closing the tab removes it.
+          </p>
+
+          <label for="sessionNameInput">College Name</label>
+          <input id="sessionNameInput" type="text" placeholder="Type your college" />
+
+          <div class="button-row">
+            <button id="sessionSaveButton">Save</button>
+            <button id="sessionGetButton" class="secondary">Get</button>
+            <button id="sessionDeleteButton" class="secondary">Delete</button>
+          </div>
+
+          <div id="sessionOutput" class="output-box">No saved data yet.</div>
+        </section>
+
+        <section class="card">
+          <h2>3. Cookies</h2>
+          <p class="card-text">
+            Save a favorite theme. The cookie will stay for 1 day.
+          </p>
+
+          <label for="cookieValueInput">Favorite Color</label>
+          <input id="cookieValueInput" type="text" placeholder="Type a color" />
+
+          <div class="button-row">
+            <button id="cookieSaveButton">Save Cookie</button>
+            <button id="cookieReadButton" class="secondary">Read Cookie</button>
+            <button id="cookieDeleteButton" class="secondary">Delete Cookie</button>
+          </div>
+
+          <div id="cookieOutput" class="output-box">No cookie saved yet.</div>
+        </section>
+      </main>
+
+      <section class="card table-card">
+        <h2>4. Storage Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Local Storage</th>
+              <th>Session Storage</th>
+              <th>Cookies</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Refresh</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Browser Close</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>Depends</td>
+            </tr>
+            <tr>
+              <td>Storage Size</td>
+              <td>About 5-10 MB</td>
+              <td>About 5 MB</td>
+              <td>About 4 KB</td>
+            </tr>
+            <tr>
+              <td>Sent to Server</td>
+              <td>No</td>
+              <td>No</td>
+              <td>Yes</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card viewer-card">
+        <h2>5. Live Storage Viewer</h2>
+        <div class="viewer-grid">
+          <div>
+            <h3>Local Storage</h3>
+            <pre id="localViewer">{}</pre>
+          </div>
+          <div>
+            <h3>Session Storage</h3>
+            <pre id="sessionViewer">{}</pre>
+          </div>
+          <div>
+            <h3>Cookies</h3>
+            <pre id="cookieViewer">No cookies saved.</pre>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Built as a simple beginner project to understand browser storage.</p>
+      </footer>
+    </div>
+
+    <div id="messageBox" class="message-box" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
